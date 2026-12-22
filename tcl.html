@@ -59,7 +59,7 @@ mark.hit.current{background:#ff9f1c;color:#000;outline:2px solid #e07b00}
 <body>
 <header>
   <div class="hrow">
-    <button class="btn" id="menuBtn">☰ 目录</button>
+    <button class="btn" id="menuBtn">☰ 目录</button><button class="btn" id="editBtn">✏️ 修改</button>
     <h1>TCL / 海尔备案流程表</h1>
   </div>
   <div class="search">
@@ -285,6 +285,20 @@ content.querySelectorAll('img').forEach(function(im){
   im.addEventListener('click',function(){lbImg.src=im.src;lb.classList.add('show');});
 });
 lb.addEventListener('click',function(){lb.classList.remove('show');});
+</script>
+<script>
+(function(){
+ var KEY='tcl-flow-edited-v1', main=document.getElementById('content'), btn=document.getElementById('editBtn'), editing=false;
+ try{var saved=localStorage.getItem(KEY); if(saved) main.innerHTML=saved;}catch(e){}
+ var bar=document.createElement('div');
+ bar.style.cssText='display:none;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#1655a3;color:#fff;padding:10px 12px;gap:8px;align-items:center;box-shadow:0 -2px 10px rgba(0,0,0,.25)';
+ bar.innerHTML='<span style="flex:1;font-size:14px">修改中：直接点文字就能改，改完点保存</span><button id="saveBtn" style="border:none;border-radius:8px;background:#ffb020;color:#3a2500;font-weight:bold;padding:9px 16px;font-size:15px">💾 保存</button><button id="resetBtn" style="border:1px solid rgba(255,255,255,.5);border-radius:8px;background:transparent;color:#fff;padding:9px 12px;font-size:14px">恢复原文</button>';
+ document.body.appendChild(bar);
+ function setEdit(on){editing=on;main.contentEditable=on?'true':'false';main.style.outline=on?'2px dashed #ffb020':'none';bar.style.display=on?'flex':'none';btn.textContent=on?'✏️ 修改中':'✏️ 修改';}
+ btn.onclick=function(){setEdit(!editing);};
+ document.getElementById('saveBtn').onclick=function(){try{localStorage.setItem(KEY,main.innerHTML);alert('已保存 ✅ 下次打开还是你改好的内容（存在这台设备的浏览器里）');}catch(e){alert('保存失败：浏览器存储空间不足');}setEdit(false);};
+ document.getElementById('resetBtn').onclick=function(){if(confirm('确定恢复成原文吗？你改的内容会被清掉。')){try{localStorage.removeItem(KEY);}catch(e){}location.reload();}};
+})();
 </script>
 </body>
 </html>
